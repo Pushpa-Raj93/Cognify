@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 
 const Login = ({ setUser }) => {
-    const [formData, setFormData] = useState({ email: '', password: '' });
+    const [formData, setFormData] = useState({ email: '', password: '', deviceName: '' });
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
@@ -13,6 +13,7 @@ const Login = ({ setUser }) => {
             const res = await axios.post('http://localhost:5000/api/auth/login', formData);
             localStorage.setItem('token', res.data.token);
             localStorage.setItem('user', JSON.stringify(res.data.result));
+            localStorage.setItem('deviceId', res.data.deviceId);
             setUser(res.data.result);
             navigate('/dashboard');
         } catch (err) {
@@ -39,6 +40,12 @@ const Login = ({ setUser }) => {
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                         required
+                    />
+                    <input
+                        type="text"
+                        placeholder="Device Name (e.g., My Laptop)"
+                        value={formData.deviceName}
+                        onChange={(e) => setFormData({ ...formData, deviceName: e.target.value })}
                     />
                     <button type="submit" className="btn-primary" style={{ width: '100%' }}>Login</button>
                 </form>

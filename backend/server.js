@@ -3,9 +3,10 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 
-// Routes (will be created)
+// Routes
 const authRoutes = require('./routes/authRoutes');
 const stressRoutes = require('./routes/stressRoutes');
+const deviceRoutes = require('./routes/deviceRoutes');
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(cors());
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/stress', stressRoutes);
+app.use('/api/user', deviceRoutes);
 
 // Database Connection
 mongoose.connect(process.env.MONGO_URI)
