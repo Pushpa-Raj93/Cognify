@@ -18,7 +18,7 @@ const AddEntry = () => {
         try {
             const token = localStorage.getItem('token');
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/stress/entry', formData, config);
+            await axios.post(`${import.meta.env.VITE_API_URL}/api/stress/entry`, formData, config);
             navigate('/');
         } catch (err) {
             console.error(err);

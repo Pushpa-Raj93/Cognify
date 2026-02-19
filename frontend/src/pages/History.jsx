@@ -14,7 +14,7 @@ const History = () => {
             try {
                 const token = localStorage.getItem('token');
                 const config = { headers: { Authorization: `Bearer ${token}` } };
-                const res = await axios.get('http://localhost:5000/api/stress/history', config);
+                const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/stress/history`, config);
                 setEntries(res.data);
             } catch (err) {
                 console.error("Error fetching history", err);

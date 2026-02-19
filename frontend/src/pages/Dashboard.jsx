@@ -31,10 +31,10 @@ const Dashboard = ({ user }) => {
                 const token = localStorage.getItem('token');
                 const config = { headers: { Authorization: `Bearer ${token}` } };
 
-                const statsRes = await axios.get('http://localhost:5000/api/stress/stats', config);
+                const statsRes = await axios.get(`${import.meta.env.VITE_API_URL}/api/stress/stats`, config);
                 setData(statsRes.data); // Now expects { chartData, summary }
 
-                const recRes = await axios.get('http://localhost:5000/api/stress/recommendations/latest', config);
+                const recRes = await axios.get(`${import.meta.env.VITE_API_URL}/api/stress/recommendations/latest`, config);
                 setLatestRec(recRes.data);
             } catch (err) {
                 console.error(err);

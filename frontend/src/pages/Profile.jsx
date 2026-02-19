@@ -14,7 +14,7 @@ const Profile = ({ user }) => {
             try {
                 const token = localStorage.getItem('token');
                 const config = { headers: { Authorization: `Bearer ${token}` } };
-                const res = await axios.get('http://localhost:5000/api/stress/stats', config);
+                const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/stress/stats`, config);
                 setStats(res.data);
             } catch (err) {
                 console.error("Error fetching stats for profile", err);

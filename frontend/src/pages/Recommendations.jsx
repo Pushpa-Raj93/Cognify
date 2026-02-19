@@ -9,7 +9,7 @@ const Recommendations = () => {
             const token = localStorage.getItem('token');
             const config = { headers: { Authorization: `Bearer ${token}` } };
             try {
-                const res = await axios.get('http://localhost:5000/api/stress/recommendations/latest', config);
+                const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/stress/recommendations/latest`, config);
                 setLatestRec(res.data);
             } catch (err) {
                 console.log(err);

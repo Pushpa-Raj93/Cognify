@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Smartphone, Tablet, Monitor, Laptop, Trash2, Star, LogOut } from 'lucide-react';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = `${import.meta.env.VITE_API_URL}/api`;
 
 const DeviceManagement = () => {
     const [devices, setDevices] = useState([]);
