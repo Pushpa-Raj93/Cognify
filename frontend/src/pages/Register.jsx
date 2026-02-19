@@ -17,7 +17,9 @@ const Register = ({ setUser }) => {
             setUser(res.data.result);
             navigate('/');
         } catch (err) {
-            setError(err.response?.data?.message || 'Registration failed');
+            console.error("Registration Error Details:", err);
+            const errorMessage = err.response?.data?.message || err.message || 'Registration failed';
+            setError(`Error: ${errorMessage}. Check console for details.`);
         }
     };
 
