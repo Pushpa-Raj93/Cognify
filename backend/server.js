@@ -19,6 +19,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/stress', stressRoutes);
 app.use('/api/user', deviceRoutes);
 
+// Health Check Route
+app.get('/', (req, res) => {
+    res.send('Cognify Backend is running successfully!');
+});
+
 // Database Connection
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB Connected'))
