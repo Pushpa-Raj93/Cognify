@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Phone, Globe, BookOpen, Coffee, Music, Heart } from 'lucide-react';
+import { Phone, Globe, BookOpen, Coffee, Music, Heart, Moon } from 'lucide-react';
 
 const Resources = () => {
     return (
@@ -47,7 +47,7 @@ const Resources = () => {
                 </Section>
 
                 {/* Mindfulness Apps */}
-                <Section title="Meditation & Sleep" icon={MoonIcon} color="#818cf8">
+                <Section title="Meditation & Sleep" icon={Moon} color="#818cf8">
                     <ResourceCard
                         title="Headspace"
                         desc="Meditation and mindfulness for any mind, any mood, any goal."
@@ -114,8 +114,5 @@ const ResourceCard = ({ title, desc, link, linkText }) => (
         </a>
     </div>
 );
-
-const MoonIcon = ({ size }) => <MoonIconRaw size={size} />;
-import { Moon as MoonIconRaw } from 'lucide-react';
 
 export default Resources;

@@ -3,7 +3,7 @@ const User = require('../models/User');
 // Get all devices for a user
 exports.getDevices = async(req, res) => {
     try {
-        const userId = req.userId; // From auth middleware
+        const userId = req.user.id; // From auth middleware
         const user = await User.findById(userId);
         if (!user) return res.status(404).json({ message: 'User not found' });
 
@@ -16,7 +16,7 @@ exports.getDevices = async(req, res) => {
 // Remove a device
 exports.removeDevice = async(req, res) => {
     try {
-        const userId = req.userId;
+        const userId = req.user.id;
         const { deviceId } = req.body;
 
         const user = await User.findById(userId);
@@ -35,7 +35,7 @@ exports.removeDevice = async(req, res) => {
 // Rename a device
 exports.renameDevice = async(req, res) => {
     try {
-        const userId = req.userId;
+        const userId = req.user.id;
         const { deviceId, deviceName } = req.body;
 
         const user = await User.findById(userId);
@@ -56,7 +56,7 @@ exports.renameDevice = async(req, res) => {
 // Set primary device
 exports.setPrimaryDevice = async(req, res) => {
     try {
-        const userId = req.userId;
+        const userId = req.user.id;
         const { deviceId } = req.body;
 
         const user = await User.findById(userId);
@@ -77,7 +77,7 @@ exports.setPrimaryDevice = async(req, res) => {
 // Logout from a specific device
 exports.logoutFromDevice = async(req, res) => {
     try {
-        const userId = req.userId;
+        const userId = req.user.id;
         const { deviceId } = req.body;
 
         const user = await User.findById(userId);
@@ -98,7 +98,7 @@ exports.logoutFromDevice = async(req, res) => {
 // Logout from all devices except current
 exports.logoutFromOtherDevices = async(req, res) => {
     try {
-        const userId = req.userId;
+        const userId = req.user.id;
         const { currentDeviceId } = req.body;
 
         const user = await User.findById(userId);

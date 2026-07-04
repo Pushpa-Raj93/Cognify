@@ -28,7 +28,7 @@ exports.register = async(req, res) => {
 
         // Get device info from request
         const userAgent = req.headers['user-agent'] || '';
-        const ipAddress = req.ip || req.connection.remoteAddress;
+        const ipAddress = req.ip || req.socket?.remoteAddress || '0.0.0.0';
         const deviceInfo = getDeviceInfo(userAgent, ipAddress);
         deviceInfo.deviceName = deviceName || `${deviceInfo.os} ${deviceInfo.browser}`;
 
@@ -66,7 +66,7 @@ exports.login = async(req, res) => {
 
         // Get device info
         const userAgent = req.headers['user-agent'] || '';
-        const ipAddress = req.ip || req.connection.remoteAddress;
+        const ipAddress = req.ip || req.socket?.remoteAddress || '0.0.0.0';
         const deviceInfo = getDeviceInfo(userAgent, ipAddress);
         deviceInfo.deviceName = deviceName || `${deviceInfo.os} ${deviceInfo.browser}`;
 

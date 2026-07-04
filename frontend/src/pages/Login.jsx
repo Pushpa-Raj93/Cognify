@@ -17,7 +17,9 @@ const Login = ({ setUser }) => {
             setUser(res.data.result);
             navigate('/dashboard');
         } catch (err) {
-            setError(err.response?.data?.message || 'Login failed');
+            console.error('Login error:', err);
+            const message = err.response?.data?.message || err.message || 'Login failed';
+            setError(message);
         }
     };
 

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
-import { User, Mail, Award, Star, Zap, Shield, Smile, TrendingUp, Calendar, Smartphone } from 'lucide-react';
+import { User, Mail, Award, Star, Zap, Shield, Smile, TrendingUp, Calendar, Smartphone, Moon, Activity } from 'lucide-react';
 import DeviceManagement from '../components/DeviceManagement';
 
 const Profile = ({ user }) => {
@@ -30,7 +30,8 @@ const Profile = ({ user }) => {
         const badges = [];
         if (!data || !data.summary) return badges;
 
-        const { latestLevel, avgStress, avgSleep, entryCount } = data.summary;
+        const { latestLevel, avgStress, avgSleep } = data.summary;
+        const entryCount = data.chartData?.length || 0;
 
         // Badge 1: Zen Master (Low Stress)
         if (latestLevel === 'Low') {
@@ -43,7 +44,7 @@ const Profile = ({ user }) => {
         }
 
         // Badge 2: Sleep Guardian (Good Sleep)
-        if (avgSleep >= 7) {
+        if (parseFloat(avgSleep) >= 7) {
             badges.push({
                 title: "Sleep Guardian",
                 desc: "Averaging 7+ hours of sleep",
@@ -53,7 +54,7 @@ const Profile = ({ user }) => {
         }
 
         // Badge 3: Consistent Logger (Data exists)
-        if (entryCount > 0) { // Assuming summary has entryCount, if not we'll just check if data exists
+        if (entryCount > 0) {
             badges.push({
                 title: "Journey Started",
                 desc: "Took the first step to wellness",
@@ -62,13 +63,15 @@ const Profile = ({ user }) => {
             });
         }
 
-        // Mocking a 'Streak' badge for visual request
-        badges.push({
-            title: "Consistency King",
-            desc: "3 Day Login Streak",
-            icon: Zap,
-            color: "#ec4899"
-        });
+        // Streak badge
+        if (entryCount >= 3) {
+            badges.push({
+                title: "Consistency King",
+                desc: `${entryCount} Entries Logged`,
+                icon: Zap,
+                color: "#ec4899"
+            });
+        }
 
         return badges;
     };
@@ -147,11 +150,11 @@ const Profile = ({ user }) => {
                         style={{ padding: '2rem' }}
                     >
                         <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: 0 }}>
-                            <ActivityIcon /> Wellness Stats
+                            <TrendingUp size={20} color="var(--accent)" /> Wellness Stats
                         </h3>
                         <div style={{ display: 'grid', gap: '1.5rem', marginTop: '1.5rem' }}>
-                            <StatRow label="Average Sleep" value={`${stats?.summary?.avgSleep || 0} hrs`} icon={MoonIcon} />
-                            <StatRow label="Average Stress" value={`${stats?.summary?.avgStress?.toFixed(1) || 0}/100`} icon={HeartIcon} />
+                            <StatRow label="Average Sleep" value={`${stats?.summary?.avgSleep || 0} hrs`} icon={Moon} />
+                            <StatRow label="Average Stress" value={`${stats?.summary?.avgStress || 0}/100`} icon={Activity} />
                             <StatRow label="Total Entries" value={stats?.chartData?.length || 0} icon={Calendar} />
                         </div>
                     </motion.div>
@@ -209,7 +212,7 @@ const Profile = ({ user }) => {
     );
 };
 
-// Helper components
+// Helper component
 const StatRow = ({ label, value, icon: Icon }) => (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: 'var(--text-muted)' }}>
@@ -218,12 +221,5 @@ const StatRow = ({ label, value, icon: Icon }) => (
         <span style={{ fontWeight: 'bold', fontSize: '1.1rem' }}>{value}</span>
     </div>
 );
-
-// Simple Icon wrappers to avoid 'undefined' if not imported
-const ActivityIcon = () => <TrendingUp size={20} color="var(--accent)" />;
-const MoonIcon = ({ size }) => <User size={size} />;
-// Note: reusing User icon as placeholder if I missed imports, but I have lucide imported at top.
-// Actually let's use the imported ones properly.
-const HeartIcon = ({ size }) => <ActivityIcon size={size} />;
 
 export default Profile;

@@ -66,75 +66,123 @@ const DeviceManagement = () => {
     };
 
     const getDeviceIcon = (type) => {
+        const iconStyle = { width: 24, height: 24 };
         switch (type) {
-            case 'mobile': return <Smartphone className="w-6 h-6" />;
-            case 'tablet': return <Tablet className="w-6 h-6" />;
-            case 'laptop': return <Laptop className="w-6 h-6" />;
-            default: return <Monitor className="w-6 h-6" />;
+            case 'mobile': return <Smartphone style={iconStyle} />;
+            case 'tablet': return <Tablet style={iconStyle} />;
+            case 'laptop': return <Laptop style={iconStyle} />;
+            default: return <Monitor style={iconStyle} />;
         }
     };
 
-    if (loading) return <div className="p-4">Loading devices...</div>;
+    if (loading) return <div className="flex-center" style={{ padding: '2rem' }}>Loading devices...</div>;
 
     return (
-        <div className="bg-white rounded-lg shadow p-6 max-w-2xl">
-            <h2 className="text-2xl font-bold mb-6">My Devices</h2>
+        <div className="glass-panel" style={{ padding: '2rem', maxWidth: '700px', margin: '0 auto' }}>
+            <h2 style={{ marginTop: 0, marginBottom: '1.5rem' }}>My Devices</h2>
 
-            {error && <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">{error}</div>}
+            {error && (
+                <div style={{
+                    background: 'rgba(239, 68, 68, 0.15)',
+                    border: '1px solid rgba(239, 68, 68, 0.4)',
+                    color: 'var(--danger)',
+                    padding: '0.75rem 1rem',
+                    borderRadius: '8px',
+                    marginBottom: '1rem'
+                }}>
+                    {error}
+                </div>
+            )}
 
-            <div className="space-y-4">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {devices.map(device => (
-                    <div key={device.deviceId} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition">
-                        <div className="flex items-start justify-between">
-                            <div className="flex items-start gap-4 flex-1">
-                                <div className="text-blue-600 mt-1">
+                    <div key={device.deviceId} style={{
+                        border: '1px solid var(--glass-border)',
+                        borderRadius: '12px',
+                        padding: '1.25rem',
+                        background: 'rgba(255,255,255,0.03)',
+                        transition: 'all 0.2s',
+                    }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+                            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', flex: 1 }}>
+                                <div style={{ color: 'var(--primary)', marginTop: '4px' }}>
                                     {getDeviceIcon(device.deviceType)}
                                 </div>
-                                <div className="flex-1">
-                                    <div className="flex items-center gap-2">
-                                        <h3 className="font-semibold">{device.deviceName}</h3>
+                                <div style={{ flex: 1 }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                        <h3 style={{ margin: 0, fontWeight: 600, fontSize: '1rem' }}>{device.deviceName}</h3>
                                         {primaryDevice === device.deviceId && (
-                                            <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Primary</span>
+                                            <span style={{
+                                                background: 'rgba(16, 185, 129, 0.2)',
+                                                color: 'var(--success)',
+                                                fontSize: '0.75rem',
+                                                padding: '2px 8px',
+                                                borderRadius: '4px'
+                                            }}>Primary</span>
                                         )}
                                         {device.isActive && (
-                                            <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Active</span>
+                                            <span style={{
+                                                background: 'rgba(99, 102, 241, 0.2)',
+                                                color: 'var(--primary)',
+                                                fontSize: '0.75rem',
+                                                padding: '2px 8px',
+                                                borderRadius: '4px'
+                                            }}>Active</span>
                                         )}
                                     </div>
-                                    <p className="text-sm text-gray-600 mt-1">
+                                    <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
                                         {device.browser} on {device.os}
                                     </p>
-                                    <p className="text-xs text-gray-500 mt-1">
+                                    <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)', opacity: 0.7 }}>
                                         IP: {device.ipAddress}
                                     </p>
-                                    <p className="text-xs text-gray-500">
+                                    <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)', opacity: 0.7 }}>
                                         Last login: {new Date(device.lastLogin).toLocaleString()}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="flex gap-2 ml-4">
+                            <div style={{ display: 'flex', gap: '0.5rem', marginLeft: '1rem' }}>
                                 {primaryDevice !== device.deviceId && (
                                     <button
                                         onClick={() => setPrimary(device.deviceId)}
-                                        className="p-2 text-gray-400 hover:text-yellow-500 tooltip"
                                         title="Set as primary"
+                                        style={{
+                                            background: 'none', border: 'none', cursor: 'pointer',
+                                            color: 'var(--text-muted)', padding: '6px',
+                                            borderRadius: '6px', transition: 'color 0.2s'
+                                        }}
+                                        onMouseEnter={(e) => e.target.style.color = '#f59e0b'}
+                                        onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
                                     >
-                                        <Star className="w-5 h-5" />
+                                        <Star size={20} />
                                     </button>
                                 )}
                                 <button
                                     onClick={() => logoutFromDevice(device.deviceId)}
-                                    className="p-2 text-gray-400 hover:text-orange-500"
                                     title="Logout"
+                                    style={{
+                                        background: 'none', border: 'none', cursor: 'pointer',
+                                        color: 'var(--text-muted)', padding: '6px',
+                                        borderRadius: '6px', transition: 'color 0.2s'
+                                    }}
+                                    onMouseEnter={(e) => e.target.style.color = '#f97316'}
+                                    onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
                                 >
-                                    <LogOut className="w-5 h-5" />
+                                    <LogOut size={20} />
                                 </button>
                                 <button
                                     onClick={() => removeDevice(device.deviceId)}
-                                    className="p-2 text-gray-400 hover:text-red-500"
                                     title="Remove device"
+                                    style={{
+                                        background: 'none', border: 'none', cursor: 'pointer',
+                                        color: 'var(--text-muted)', padding: '6px',
+                                        borderRadius: '6px', transition: 'color 0.2s'
+                                    }}
+                                    onMouseEnter={(e) => e.target.style.color = 'var(--danger)'}
+                                    onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
                                 >
-                                    <Trash2 className="w-5 h-5" />
+                                    <Trash2 size={20} />
                                 </button>
                             </div>
                         </div>
@@ -142,12 +190,17 @@ const DeviceManagement = () => {
                 ))}
             </div>
 
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-                <p className="text-sm text-gray-700">
-                    <strong>Total Devices:</strong> {devices.length}
+            <div style={{
+                marginTop: '1.5rem',
+                padding: '1rem',
+                background: 'rgba(99, 102, 241, 0.1)',
+                borderRadius: '8px'
+            }}>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                    <strong style={{ color: 'var(--text-main)' }}>Total Devices:</strong> {devices.length}
                 </p>
-                <p className="text-sm text-gray-700 mt-2">
-                    <strong>Active Devices:</strong> {devices.filter(d => d.isActive).length}
+                <p style={{ margin: '0.5rem 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                    <strong style={{ color: 'var(--text-main)' }}>Active Devices:</strong> {devices.filter(d => d.isActive).length}
                 </p>
             </div>
         </div>
