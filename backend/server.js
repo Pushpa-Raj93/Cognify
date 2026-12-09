@@ -1,4 +1,4 @@
-﻿require('dotenv').config();
+require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -10,15 +10,28 @@ const deviceRoutes = require('./routes/deviceRoutes');
 
 const app = express();
 
+const allowedOrigins = (process.env.CORS_ORIGINS || process.env.FRONTEND_URL || '')
+    .split(',')
+    .map(origin => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
 // Middleware
 app.use(express.json());
 app.use(cors({
-    // Allow any localhost origin (different dev ports like 5173/5175)
+    // Allow localhost (dev), Render deployments, and explicitly configured origins
     origin: (origin, callback) => {
         if (!origin) return callback(null, true); // allow non-browser requests or same-origin
+        const normalizedOrigin = origin.replace(/\/+$/, '');
+        if (allowedOrigins.includes(normalizedOrigin)) return callback(null, true);
         try {
             const url = new URL(origin);
-            if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return callback(null, true);
+            if (
+                url.hostname === 'localhost' ||
+                url.hostname === '127.0.0.1' ||
+                url.hostname.endsWith('.onrender.com')
+            ) {
+                return callback(null, true);
+            }
         } catch (e) { }
         return callback(new Error('Not allowed by CORS'));
     },
